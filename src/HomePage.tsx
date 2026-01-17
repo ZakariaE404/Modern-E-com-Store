@@ -65,38 +65,101 @@ const HomePage = () => {
     return (
         <div className="min-h-screen bg-white" dir="rtl">
             {/* Hero Section */}
-            <div className="relative w-full h-[500px] md:h-[650px] overflow-hidden bg-gray-900">
+            {/* Hero Section */}
+            <div className="relative w-full h-[600px] md:h-[750px] bg-black overflow-hidden">
                 {slides.map((slide, index) => (
                     <div
                         key={index}
-                        className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100' : 'opacity-0'}`}
+                        className={`absolute inset-0 transition-all duration-1000 ease-in-out ${index === currentIndex ? 'opacity-100 scale-100' : 'opacity-0 scale-105'
+                            }`}
                     >
+                        {/* Background Image with Zoom Effect */}
                         <div className="absolute inset-0">
-                            <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
-                            <div className="absolute inset-0 bg-gradient-to-l from-black/70 via-black/30 to-transparent" />
+                            <img
+                                src={slide.image}
+                                alt={slide.title}
+                                className={`w-full h-full object-cover transition-transform duration-[5000ms] ${index === currentIndex ? 'scale-110' : 'scale-100'
+                                    }`}
+                            />
+                            {/* Overlay: تدرج لوني أعمق لضمان وضوح النص */}
+                            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/40 to-transparent" />
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
                         </div>
 
-                        <div className="relative h-full flex items-center px-8 md:px-24">
-                            <div className="max-w-2xl text-right">
-                                <h1 className={`text-4xl md:text-6xl font-black text-white mb-4 transition-all duration-700 ${index === currentIndex ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'}`}>
-                                    {slide.title}
+                        {/* Content Container */}
+                        <div className="relative h-full container mx-auto px-8 md:px-24 flex items-center">
+                            <div className="max-w-3xl text-right">
+                                {/* Badge */}
+                                <div className={`inline-flex items-center gap-2 bg-red-600 text-white px-4 py-1.5 rounded-full mb-6 transition-all duration-700 delay-300 ${index === currentIndex ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+                                    }`}>
+                                    <span className="w-2 h-2 bg-white rounded-full animate-pulse"></span>
+                                    <span className="text-xs font-black uppercase tracking-[0.2em]">Winter Collection 2024</span>
+                                </div>
+
+                                {/* Title */}
+                                <h1 className={`text-5xl md:text-8xl font-black text-white leading-[1.1] mb-6 transition-all duration-1000 delay-500 ${index === currentIndex ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+                                    }`}>
+                                    {slide.title.split(' ').map((word, i) => (
+                                        <span key={i} className={i === 1 ? "text-red-600" : ""}>{word} </span>
+                                    ))}
                                 </h1>
-                                <p className={`text-lg md:text-xl text-white/80 mb-8 transition-all duration-700 delay-200 ${index === currentIndex ? 'translate-x-0 opacity-100' : 'translate-x-10 opacity-0'}`}>
+
+                                {/* Subtitle */}
+                                <p className={`text-lg md:text-2xl text-gray-300 mb-10 max-w-xl transition-all duration-1000 delay-700 ${index === currentIndex ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+                                    }`}>
                                     {slide.subtitle}
                                 </p>
-                                <button className="bg-white text-black px-10 py-4 rounded-full font-bold hover:bg-gray-100 transition-all hover:scale-105 shadow-2xl">
-                                    تسوق الآن
-                                </button>
+
+                                {/* Buttons */}
+                                <div className={`flex flex-wrap gap-4 transition-all duration-1000 delay-1000 ${index === currentIndex ? 'translate-y-0 opacity-100' : 'translate-y-10 opacity-0'
+                                    }`}>
+                                    <button className="bg-red-600 hover:bg-red-700 text-white px-12 py-4 rounded-full font-black text-lg transition-all hover:scale-105 hover:shadow-[0_0_30px_rgba(220,38,38,0.5)] flex items-center gap-3">
+                                        تسوق الآن
+                                        <i className="fas fa-arrow-left text-sm"></i>
+                                    </button>
+                                    <button className="bg-white/10 backdrop-blur-md hover:bg-white/20 text-white border border-white/20 px-12 py-4 rounded-full font-black text-lg transition-all">
+                                        رؤية المزيد
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
                 ))}
 
-                {/* Slider Controls */}
-                <div className="absolute bottom-10 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+                {/* Navigation Arrows - تظهر عند التحويم فقط */}
+                <div className="absolute inset-0 flex items-center justify-between px-4 z-20 pointer-events-none">
+                    <button
+                        onClick={goToPrevious}
+                        className="w-14 h-14 rounded-full bg-white/5 hover:bg-red-600 text-white border border-white/10 flex items-center justify-center transition-all pointer-events-auto backdrop-blur-sm group"
+                    >
+                        <i className="fas fa-chevron-right group-hover:scale-125 transition-transform"></i>
+                    </button>
+                    <button
+                        onClick={goToNext}
+                        className="w-14 h-14 rounded-full bg-white/5 hover:bg-red-600 text-white border border-white/10 flex items-center justify-center transition-all pointer-events-auto backdrop-blur-sm group"
+                    >
+                        <i className="fas fa-chevron-left group-hover:scale-125 transition-transform"></i>
+                    </button>
+                </div>
+
+                {/* Progress Bar Indicators */}
+                <div className="absolute bottom-12 left-1/2 -translate-x-1/2 flex gap-4 z-20">
                     {slides.map((_, i) => (
-                        <button key={i} onClick={() => setCurrentIndex(i)} className={`h-1.5 rounded-full transition-all ${currentIndex === i ? 'w-8 bg-white' : 'w-2 bg-white/40'}`} />
+                        <button
+                            key={i}
+                            onClick={() => setCurrentIndex(i)}
+                            className="group relative py-4"
+                        >
+                            <div className={`h-1 transition-all duration-500 rounded-full ${currentIndex === i ? 'w-16 bg-red-600' : 'w-8 bg-white/30 group-hover:bg-white/60'
+                                }`} />
+                        </button>
                     ))}
+                </div>
+
+                {/* Vertical Socials Sidebar (Optional Decorative) */}
+                <div className="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 flex-col gap-6 text-white/40 z-20">
+                    <a href="#" className="hover:text-red-500 transition-colors rotate-90 mb-8 font-bold tracking-widest text-xs uppercase">Instagram</a>
+                    <a href="#" className="hover:text-red-500 transition-colors rotate-90 mb-8 font-bold tracking-widest text-xs uppercase">Facebook</a>
                 </div>
             </div>
 
@@ -136,7 +199,7 @@ const HomePage = () => {
                             </div>
 
                             {/* Content Part */}
-                            <div className="p-6">
+                            <div className="p-6 cursor-pointer">
                                 <p className="text-xs text-gray-400 font-bold mb-1 uppercase tracking-tighter">{product.category}</p>
                                 <h3 className="text-lg font-bold text-gray-800 mb-2 group-hover:text-blue-600 transition-colors line-clamp-1">
                                     {product.name}
