@@ -1,0 +1,64 @@
+* {
+    font-family: 'Cairo', sans-serif;
+}
+
+.product-title {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 600;
+}
+
+.product-price {
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+}
+
+.product-description {
+    font-family: 'Tajawal', sans-serif;
+    font-weight: 400;
+}
+
+.product-card img {
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover img {
+    transform: scale(1.05);
+}
+
+.nav-list-container a {
+    padding: 2vh;
+    height: 100%;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    transition: all 0.3s;
+}
+
+.nav-list-container a:hover {
+    background-color: hsla(0, 100%, 58%, 0.089);
+    border-top: red solid 2px;
+}
+
+#cartModal {
+    display: none;
+}
+
+#cartModal.active {
+    display: flex;
+}
+
+.slide-down {
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}

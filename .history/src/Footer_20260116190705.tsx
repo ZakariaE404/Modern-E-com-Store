@@ -1,0 +1,94 @@
+const Footer = () => {
+    const handleSubscribe = (e: { preventDefault: () => void; target: { email: { value: any; }; reset: () => void; }; }) => {
+        e.preventDefault();
+        const email = e.target.email.value;
+        console.log('Subscribed email:', email);
+        e.target.reset();
+    };
+
+    return (
+        <footer className="bg-black text-white">
+            {/* Newsletter Section */}
+            <div className="py-16 px-4">
+                <div className="max-w-3xl mx-auto text-center">
+                    <h2 className="text-4xl md:text-5xl font-bold mb-4 tracking-wide">
+                        اشترك في رسائلنا الإلكترونية
+                    </h2>
+                    <p className="text-gray-400 mb-8 text-lg">
+                        كن أول من يعرف عن المجموعات الجديدة والعروض الحصرية.
+                    </p>
+
+                    <form onSubmit={handleSubscribe} className="max-w-xl mx-auto">
+                        <div className="relative">
+                            <input
+                                type="email"
+                                name="email"
+                                placeholder="البريد الإلكتروني"
+                                required
+                                className="w-full px-6 py-4 bg-transparent border border-gray-600 text-white placeholder-gray-500 focus:outline-none focus:border-white transition-colors pl-14"
+                            />
+                            <button
+                                type="submit"
+                                className="absolute left-4 top-1/2 -translate-y-1/2 text-white hover:text-gray-300 transition-colors"
+                                aria-label="اشترك"
+                            >
+                                <svg
+                                    className="w-6 h-6"
+                                    fill="none"
+                                    stroke="currentColor"
+                                    viewBox="0 0 24 24"
+                                >
+                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 5l-7 7m0 0l7 7m-7-7h14" />
+                                </svg>
+                            </button>
+                        </div>
+                    </form>
+
+                    {/* Trust Badges */}
+                    <div className="flex justify-center items-center gap-8 mt-16 flex-wrap">
+                        <div className="w-20 h-20 border-2 border-white rounded-full flex items-center justify-center">
+                            <div className="text-center">
+                                <div className="text-xs font-bold">جودة</div>
+                                <div className="text-xs font-bold">ممتازة</div>
+                            </div>
+                        </div>
+                        <div className="w-20 h-20 border-2 border-white rounded-full flex items-center justify-center">
+                            <div className="text-center">
+                                <div className="text-xs font-bold">إرجاع</div>
+                                <div className="text-xs font-bold">الأموال</div>
+                            </div>
+                        </div>
+                        <div className="w-20 h-20 border-2 border-white rounded-full flex items-center justify-center">
+                            <div className="text-center">
+                                <div className="text-xs font-bold">الدفع</div>
+                                <div className="text-xs font-bold">عند التسليم</div>
+                            </div>
+                        </div>
+                        <div className="w-20 h-20 border-2 border-white rounded-full flex items-center justify-center">
+                            <div className="text-center">
+                                <div className="text-xs font-bold">شحن</div>
+                                <div className="text-xs font-bold">مجاني</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {/* Bottom Bar */}
+            <div className="border-t border-gray-800 py-6 px-4">
+                <div className="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+                    <div className="flex gap-6">
+                        <a href="#" className="text-gray-400 hover:text-white text-sm transition-colors">
+                            سياسة الخصوصية
+                        </a>
+                    </div>
+                    <p className="text-gray-400 text-sm">
+                        © 2025، Winter Zone Shop
+                    </p>
+                </div>
+            </div>
+        </footer>
+    );
+};
+
+export default Footer;
